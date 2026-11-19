@@ -78,15 +78,20 @@ end date. Unfinished leases use **Resume draft** instead.
 
 Choose **Actions → Edit Tenants** with **Leases → Edit** and **Tenants → View**.
 You can manage joint household assignments on an unarchived, ongoing lease.
-At least one resident is required. Existing invoices and their recipients remain
-unchanged. Residents referenced by invoice history cannot be removed; changes to
-individual billing allocations require a renewal. Archived residents cannot be
-newly assigned.
+At least one resident is required. New residents are added to unpaid invoices for
+periods starting after today in the organization's timezone; updating these recipients
+also requires **Invoices → Edit**. Past and current-period invoices retain their recipients.
+If a future invoice has payments or settlement information, resolve it or use a renewal
+before adding residents. Residents referenced by invoice history cannot be removed;
+changes to individual billing allocations require a renewal. An already-assigned archived
+resident can remain selected or be unchecked if they have no invoice history; archived
+residents cannot be newly assigned.
 
 ## Renew a lease
 
 Choose **Actions → Renew Lease** with **Leases → Create** and **Leases → Edit**.
-Enter a start date after the existing fixed lease ends. A continuing month-to-month
+Renewal is unavailable for month-to-month leases, leases without an end date, and
+fixed leases configured to continue month to month. Enter a start date after the existing fixed lease ends. A continuing month-to-month
 lease needs a recorded end first. Parcelis creates one linked renewal draft and
 opens the lease wizard with the same property, unit, residents, and billing settings.
 If a renewal already exists, continue to that record instead.
@@ -117,7 +122,9 @@ historical invoices are retained. Voiding future invoices also requires
 lease or invoices. This additional permission is not required when no future
 invoices need voiding. Parcelis rejects termination if a future invoice
 needs a credit, refund, or payment adjustment, or if a linked renewal must first
-be resolved.
+be resolved. When a linked renewal exists, the termination drawer explains the
+restriction and disables confirmation. Automatically settled zero-amount invoices
+without payment history can be voided; manually settled invoices remain protected.
 
 A future end date places an active lease on notice; the lifecycle worker releases
 occupancy after the final day in the organization's timezone. A past end date ends

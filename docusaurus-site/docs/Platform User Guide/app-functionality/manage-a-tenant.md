@@ -52,3 +52,7 @@ lease-derived Active or Past status.
 
 Select **Actions → Delete Tenant** on the detail page only when the tenant should be permanently removed. Parcelis asks for confirmation and deletes
 the tenant record and associated lease history. This action cannot be undone.
+
+Tenants whose removal would delete lease history containing a linked renewal cannot
+be deleted. Archive the tenant instead to preserve the renewal relationship. A rejected
+deletion preserves the tenant, lease assignments, and invoice history.
