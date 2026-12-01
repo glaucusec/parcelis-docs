@@ -75,3 +75,42 @@ Tokens belong to the organization, independently of their creator, and grant ful
 access to supported organization REST operations without granular scopes. Read
 [API Authentication](../../API%20Reference/api-authentication.md) for access details, Bruno and curl
 setup, and troubleshooting.
+
+### Webhooks
+
+Organization owners and administrators can configure one webhook per organization.
+Open **Settings → Organization → Webhooks**, or select **Manage webhooks** on the
+Maintenance dashboard to preselect **Maintenance ticket created**.
+
+1. Select **Create webhook** and enter your receiver's public HTTPS URL.
+2. Select **Maintenance ticket created** in **Trigger event**. To sign deliveries,
+   enter a secret of at least 16 characters or select **Generate secret**, then
+   copy the secret to your receiver.
+   Leave the field blank to send unsigned deliveries.
+3. Select **Enable webhook** and **Save webhook**.
+4. Open the **Actions** menu and select **Logs**, then **Send test**. Parcelis queues
+   a sample maintenance ticket. Select **Details** on the **Test** row to see the
+   result and any HTTP status.
+
+Open **Edit** to view and change the full saved URL, change the trigger, set a signing
+secret, or toggle **Enable webhook**.
+Leaving the secret field blank keeps the current signing settings. Update the receiver
+when you set a new secret. A paused webhook stops new deliveries and disables **Send test**.
+Use **Delete** to remove the configuration after confirmation.
+
+#### Review or resend a delivery
+
+Open **Actions → Logs** to see attempts recorded in the last 24 hours, newest first.
+The newest page refreshes automatically. Search by event or attempt ID, filter by
+event or outcome, or page through older attempts. Use **Details** to inspect timing,
+HTTP status, and any delivery error.
+The open details refresh every two seconds while the attempt is queued or sending.
+The details show sample JSON for synthetic tests. Production request bodies and
+receiver response bodies are excluded.
+
+Use **Resend delivery** in the details of an eligible failed attempt after correcting
+the receiver issue. The original destination must still be configured and enabled
+for the event. Parcelis queues another attempt with the original event ID and payload.
+
+See [Receive outbound webhooks](../../API%20Reference/outbound-webhooks.md) for the
+payload, test flag, and signature verification.
