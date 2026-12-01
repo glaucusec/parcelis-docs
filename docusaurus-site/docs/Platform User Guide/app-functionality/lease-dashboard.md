@@ -9,7 +9,8 @@ by property, unit, or resident, and use **Filters** to narrow the list by status
 including its term, monthly rent, rent due day, property, unit, and associated residents.
 
 Archived leases are excluded from the default directory. Archiving preserves lease history and contractual status,
-so it does not change occupancy or operating metrics. Restoring a lease returns it to the directory.
+so it does not change occupancy. Select **Filters → Archive Status → Archived** to find
+archived rows, then use **Unarchive** to restore a lease. Archived records are excluded from active and notice metrics.
 
 ## Add a Lease
 
@@ -59,7 +60,8 @@ permission. For an unfinished lease with a saved draft, users with Leases Edit p
 The row menu also provides **Archive** or **Unarchive** with Leases Archive permission. Archiving requires
 confirmation; unarchiving restores the lease to the default directory. With Leases Delete permission,
 eligible draft rows provide **Delete**, with a permanent-deletion confirmation. The server rejects deletion
-if the draft has invoices or has already been finalized. Completed actions refresh the directory and unfinished
+if the draft has invoices or has already been finalized. Row-menu deletion is unavailable when invoice visibility
+is missing, because hidden invoice data cannot establish that a draft is empty. Completed actions refresh the directory and unfinished
 lease list. These actions are available in both grouped and ungrouped views.
 
 
@@ -78,11 +80,8 @@ end date. Unfinished leases use **Resume draft** instead.
 
 Choose **Actions → Edit Tenants** with **Leases → Edit** and **Tenants → View**.
 You can manage joint household assignments on an unarchived, ongoing lease.
-At least one resident is required. New residents are added to unpaid invoices for
-periods starting after today in the organization's timezone; updating these recipients
-also requires **Invoices → Edit**. Past and current-period invoices retain their recipients.
-If a future invoice has payments or settlement information, resolve it or use a renewal
-before adding residents. Residents referenced by invoice history cannot be removed;
+At least one resident is required. Changing assignments here does not rewrite existing
+invoice recipients. Residents referenced by invoice history cannot be removed;
 changes to individual billing allocations require a renewal. An already-assigned archived
 resident can remain selected or be unchecked if they have no invoice history; archived
 residents cannot be newly assigned.
@@ -91,8 +90,9 @@ residents cannot be newly assigned.
 
 Choose **Actions → Renew Lease** with **Leases → Create** and **Leases → Edit**.
 Renewal is unavailable for month-to-month leases, leases without an end date, and
-fixed leases configured to continue month to month. Enter a start date after the existing fixed lease ends. A continuing month-to-month
-lease needs a recorded end first. Parcelis creates one linked renewal draft and
+fixed leases configured to continue month to month. Enter a valid start date after the
+existing fixed lease ends; a missing or invalid date is rejected. A continuing
+month-to-month lease needs a recorded end first. Parcelis creates one linked renewal draft and
 opens the lease wizard with the same property, unit, residents, and billing settings.
 If a renewal already exists, continue to that record instead.
 If the unit has another unfinished, unarchived lease draft, renewal creation is
@@ -113,7 +113,7 @@ permissions. Notes are saved to the lease and remain available after archiving.
 
 ## Terminate a lease
 
-Choose **Actions → Terminate** with **Leases → Edit**. Enter the last lease day
+Choose **Actions → Terminate** with **Leases → Edit**. Enter a valid last lease day
 and a reason, then explicitly confirm the billing policy: the existing final
 period charge is retained without additional proration. Only wholly unpaid
 invoices for periods beginning after the end date are voided. Payments and
@@ -122,8 +122,7 @@ historical invoices are retained. Voiding future invoices also requires
 lease or invoices. This additional permission is not required when no future
 invoices need voiding. Parcelis rejects termination if a future invoice
 needs a credit, refund, or payment adjustment, or if a linked renewal must first
-be resolved. When a linked renewal exists, the termination drawer explains the
-restriction and disables confirmation. Automatically settled zero-amount invoices
+be resolved. A rejected termination leaves the lease and invoices unchanged. Automatically settled zero-amount invoices
 without payment history can be voided; manually settled invoices remain protected.
 
 A future end date places an active lease on notice; the lifecycle worker releases
@@ -136,3 +135,6 @@ leases must first be unarchived, and ended leases cannot be terminated again.
 
 Lease activity records settings, household changes, renewal creation, and termination
 reasons alongside lifecycle transitions.
+
+A failed background refresh does not discard changes already entered in a lease action drawer. Lease calendar
+dates display consistently across browser time zones.

@@ -6,17 +6,20 @@ Open a lease detail page by selecting a lease from the **Leases** dashboard.
 
 On mobile, header actions collapse into the **Actions** menu. On larger screens, primary actions appear beside the menu.
 
-**Edit Lease**, **Renew Lease**, **Edit Tenants**, **Notes**, and **Terminate** open
-exactly the same drawers as the [Leases dashboard row actions](./lease-dashboard.md#listing-row-actions).
-The desktop Edit Lease and Renew Lease buttons use those same drawers. Changes
-refresh the lease details and listing through the existing API operations.
+**Renew Lease**, **Notes**, and **Terminate** open the same drawers as the
+[Leases dashboard row actions](./lease-dashboard.md#listing-row-actions).
+The desktop Renew Lease button uses the same renewal drawer.
 
-These actions use the same permissions and status restrictions as the listing:
-editing and termination are unavailable for draft, ended, or archived leases;
-tenant editing also requires Tenants View; renewal requires Leases Create and
-Edit; Notes requires both Leases View and Lease Notes View. Existing archive,
-unarchive, deletion, and lifecycle-retry controls continue to use their existing
-handlers. Damage reports are not available.
+**Edit Lease** and **Edit Tenants** retain the detail page's amendment workflow.
+The listing uses its settings and household-assignment drawers. Submitted changes
+refresh the affected lease records.
+
+Actions remain subject to their lease and note permissions. Renewal requires
+**Leases → Create** and **Leases → Edit** and is unavailable for month-to-month
+leases, leases without an end date, or fixed leases configured to continue month to month,
+unless a linked renewal already exists. Notes requires both **Leases → View** and
+**Lease Notes → View**. Archive, unarchive, deletion, and lifecycle retry retain their
+existing controls. Damage reports are not available.
 
 
 ## Summary
