@@ -10,9 +10,10 @@ On mobile, header actions collapse into the **Actions** menu. On larger screens,
 [Leases dashboard row actions](./lease-dashboard.md#listing-row-actions).
 The desktop Renew Lease button uses the same renewal drawer.
 
-**Edit Lease** and **Edit Tenants** retain the detail page's amendment workflow.
-The listing uses its settings and household-assignment drawers. Submitted changes
-refresh the affected lease records.
+**Edit Lease** retains the detail page's amendment workflow; the listing's Edit Lease
+action changes payment and continuation settings. **Edit Tenants** uses the same
+amendment drawer from both pages, including an effective date and invoice preview.
+Submitted changes refresh the affected lease records.
 
 Actions remain subject to their lease and note permissions. Renewal requires
 **Leases → Create** and **Leases → Edit** and is unavailable for month-to-month

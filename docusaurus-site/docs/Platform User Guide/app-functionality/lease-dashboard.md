@@ -78,13 +78,23 @@ end date. Unfinished leases use **Resume draft** instead.
 
 ## Edit tenants
 
-Choose **Actions → Edit Tenants** with **Leases → Edit** and **Tenants → View**.
-You can manage joint household assignments on an unarchived, ongoing lease.
-At least one resident is required. Changing assignments here does not rewrite existing
-invoice recipients. Residents referenced by invoice history cannot be removed;
-changes to individual billing allocations require a renewal. An already-assigned archived
-resident can remain selected or be unchecked if they have no invoice history; archived
-residents cannot be newly assigned.
+Choose **Actions → Edit Tenants** from the listing or lease details to open the same
+amendment drawer. This requires **Leases → View/Edit**, **Tenants → View**, and
+**Invoices → View/Edit** on an unarchived, ongoing lease without a pending amendment.
+
+Choose an effective date from the calendar, update the household and billing allocations,
+and enter a reason. Use the calendar's month and year selectors to move between dates. Preview the invoice changes before confirming. A returning resident's prior
+occupancy period is preserved. Existing archived residents may remain assigned or be
+removed; new archived residents cannot be selected.
+
+Invalid fields are highlighted before a preview request is sent. Select an allowed effective
+date, keep at least one resident, and enter a reason. Individual rent and deposit shares
+must match the lease totals. Correcting a field clears its error; unchanged submissions
+cannot be previewed.
+
+Only eligible future rent invoices are updated from the effective date. Historical
+invoices keep their recipients and payments. Protected invoices must be resolved before
+the amendment can proceed. At least one resident is required.
 
 ## Renew a lease
 
@@ -94,7 +104,10 @@ fixed leases configured to continue month to month. Enter a valid start date aft
 existing fixed lease ends; a missing or invalid date is rejected. A continuing
 month-to-month lease needs a recorded end first. Parcelis creates one linked renewal draft and
 opens the lease wizard with the same property, unit, residents, and billing settings.
-If a renewal already exists, continue to that record instead.
+The draft copies the predecessor's effective household at the new start date, excluding
+former residents. If a renewal already exists, continue to that record instead. If it is
+archived, use **Open archived renewal** and **Unarchive Lease** on its details before
+resuming; this requires archive permission. Parcelis does not create another linked draft.
 If the unit has another unfinished, unarchived lease draft, renewal creation is
 blocked. Resume, archive, or delete that draft before creating the renewal.
 
@@ -113,8 +126,8 @@ permissions. Notes are saved to the lease and remain available after archiving.
 
 ## Terminate a lease
 
-Choose **Actions → Terminate** with **Leases → Edit**. Enter a valid last lease day
-and a reason, then explicitly confirm the billing policy: the existing final
+Choose **Actions → Terminate** with **Leases → Edit**. A pending amendment must take
+effect before termination can be recorded. Enter a valid last lease day and a reason, then explicitly confirm the billing policy: the existing final
 period charge is retained without additional proration. Only wholly unpaid
 invoices for periods beginning after the end date are voided. Payments and
 historical invoices are retained. Voiding future invoices also requires
@@ -134,7 +147,9 @@ fixed-term date. Archived
 leases must first be unarchived, and ended leases cannot be terminated again.
 
 Lease activity records settings, household changes, renewal creation, and termination
-reasons alongside lifecycle transitions.
+reasons alongside lifecycle transitions. Invoice IDs in termination activity are hidden
+from readers without **Invoices → View**; the stored audit record retains them.
 
 A failed background refresh does not discard changes already entered in a lease action drawer. Lease calendar
-dates display consistently across browser time zones.
+dates display consistently across browser time zones. Renewal and termination dates
+are normalized to UTC calendar days; a renewal must start on a later day than its predecessor ends.
