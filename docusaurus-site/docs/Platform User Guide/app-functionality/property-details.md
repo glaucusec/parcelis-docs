@@ -10,7 +10,7 @@ The header shows the property name, status, type, address, and an **Edit propert
 
 ## Key Metrics
 
-Property detail pages summarize total units, occupied units, vacant units, occupancy percentage, monthly rent, active leases, open tickets, and leases expiring within 90 days.
+Property detail pages summarize saved, unarchived units, occupied units, vacant units, occupancy percentage, monthly rent, active leases, open tickets, and leases expiring within 90 days.
 
 ## Units and Leases
 
