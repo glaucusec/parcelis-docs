@@ -8,7 +8,7 @@ On mobile, header actions collapse into the **Actions** menu. On larger screens,
 
 ## Edit a Property
 
-Use **Edit Property** to update property details, address, unit count, type, or contact information. Editing requires Properties Edit, Units View, and Units Edit permissions because the drawer saves unit details with the property. The edit action is disabled when any of these permissions is denied, preserving hidden units and preventing saves that would be rejected.
+Use **Edit Property** to update property details, address, planned unit capacity, type, or contact information. Editing requires Properties Edit, Units View, and Units Edit permissions because the drawer saves unit details with the property. The edit action is disabled when any of these permissions is denied, preserving hidden units and preventing saves that would be rejected.
 
 The property drawer also includes **Unit Details**. Use it to add, edit, or remove unit cards associated with the property. Existing units appear in the edit drawer when they are available.
 

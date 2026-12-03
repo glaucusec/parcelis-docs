@@ -7,7 +7,7 @@ The Properties page is the main operating list for the portfolio.
 ## What the Directory Shows
 
 - Property name, type, and address.
-- Unit count and occupancy percentage.
+- Actual unit count and occupancy percentage. The occupancy summary covers non-archived properties.
 - Monthly rent and overdue balance.
 - Leases expiring in the next 90 days.
 - Open maintenance ticket count.
