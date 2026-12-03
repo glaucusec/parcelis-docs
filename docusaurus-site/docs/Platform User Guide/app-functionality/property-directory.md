@@ -21,6 +21,8 @@ Use the search field to find properties by name, city, state, property type, or 
 
 Select **Filters** to narrow the directory by property, city, state, zip code, status, minimum unit count, open maintenance requests, or archived status.
 
+The minimum unit count filter requires **Units View** permission.
+
 Select **Apply Filters** to update the list or **Clear Filters** to reset it. When filters are active, the Filters button shows the active filter count.
 
 ## Expand Units
