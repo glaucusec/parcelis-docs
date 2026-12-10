@@ -6,6 +6,23 @@ Open a lease detail page by selecting a lease from the **Leases** dashboard.
 
 On mobile, header actions collapse into the **Actions** menu. On larger screens, primary actions appear beside the menu.
 
+**Renew Lease**, **Notes**, and **Terminate** open the same drawers as the
+[Leases dashboard row actions](./lease-dashboard.md#listing-row-actions).
+The desktop Renew Lease button uses the same renewal drawer.
+
+**Edit Lease** retains the detail page's amendment workflow; the listing's Edit Lease
+action changes payment and continuation settings. **Edit Tenants** uses the same
+amendment drawer from both pages, including an effective date and invoice preview.
+Submitted changes refresh the affected lease records.
+
+Actions remain subject to their lease and note permissions. Renewal requires
+**Leases → Create** and **Leases → Edit** and is unavailable for month-to-month
+leases, leases without an end date, or fixed leases configured to continue month to month,
+unless a linked renewal already exists. Notes requires both **Leases → View** and
+**Lease Notes → View**. Archive, unarchive, deletion, and lifecycle retry retain their
+existing controls. Damage reports are not available.
+
+
 ## Summary
 
 The summary header shows the property, unit, lease term, and current lease status. A lease without an end date is
@@ -43,12 +60,36 @@ Select the property or unit to open its corresponding detail page.
 
 ## Associated Tenants
 
-The Associated Tenants card lists every tenant assigned to the lease. Select a tenant to open their lease record in a drawer.
+The Associated Tenants card lists the current residents of the lease. Select a tenant to open their lease record in a drawer.
 
 For a shared lease, each tenant card also lists the other **Co-tenants**. Select a co-tenant's name to open
 their tenant profile. The tenant lease record drawer shows everyone assigned to the selected lease,
 including the tenant whose record is open. These lists reflect the lease's saved tenant assignments.
 Single-tenant cards do not show a co-tenant list.
+
+## Amend a Finalized Lease
+
+Choose **Edit Lease** to revise rent, the due day, or the end date of a fixed term. Choose
+**Actions → Edit Tenants** to update the roster. The security deposit total stays fixed.
+
+1. Choose the lease start date or the first day of a future billing month in the organization's time zone.
+2. Enter the changes and a reason, then select **Preview invoices**. Review the invoices to add, update, or remove.
+3. Select **Apply amendment**. If the preview expires or an invoice changes, review a fresh preview before applying.
+
+![Lease amendment invoice preview with an updated rent amount and due date](/img/lease-amendment-preview.png)
+
+The current rent, end date, and residents remain visible until the amendment takes effect. **Lease activity**
+records the reason, effective date, and revised terms. Returning residents keep their earlier occupancy history.
+
+For a month-to-month lease, the preview covers 12 billing months starting on the effective date.
+Invoices for periods that start before the effective date and invoices with issuance, payment history, manual
+edits, or notes are protected. Invoices already due are also protected. Upgrading protects earlier rent invoices
+because prior versions did not track PDF downloads. New rent invoice PDFs are marked issued when downloaded.
+
+Amendments are available on scheduled, active, and notice leases. Preview requires **Leases → View and Edit**
+and **Invoices → View**. Apply also requires **Invoices → Edit**, plus **Create** for added invoices or
+**Delete** for removed invoices. Changing the roster, billing responsibility, or tenant shares requires
+**Tenants → View**. Changing rent on an individually billed lease also requires updating its tenant shares.
 
 ## Archive or Delete a Lease
 

@@ -7,7 +7,7 @@ The Properties page is the main operating list for the portfolio.
 ## What the Directory Shows
 
 - Property name, type, and address.
-- Unit count and occupancy percentage.
+- Actual unit count and occupancy percentage. The occupancy summary covers non-archived properties.
 - Monthly rent and overdue balance.
 - Leases expiring in the next 90 days.
 - Open maintenance ticket count.
@@ -20,6 +20,8 @@ Use the search field to find properties by name, city, state, property type, or 
 ## Filter Properties
 
 Select **Filters** to narrow the directory by property, city, state, zip code, status, minimum unit count, open maintenance requests, or archived status.
+
+The minimum unit count filter requires **Units View** permission.
 
 Select **Apply Filters** to update the list or **Clear Filters** to reset it. When filters are active, the Filters button shows the active filter count.
 
