@@ -143,6 +143,11 @@ erDiagram
     Int organizationId FK
     Int legacyNoteId FK
     String email
+    RentAgain rentAgain
+    String rentAgainReason
+    DateTime rentAgainChangedAt
+    Int rentAgainChangedById FK
+    String rentAgainChangedByName
   }
   EmergencyContact {
     Int id PK
@@ -398,3 +403,9 @@ erDiagram
 ```
 
 The delivery's `(organizationId, outboxEventId)` foreign key requires its outbox event to belong to the same organization. Each outbox event has at most one delivery. Both tables also enforce organization-scoped idempotency keys.
+
+
+Tenant re-rental assessments are nullable until staff record a decision. The
+optional `rentAgainChangedById` references `User` with `ON DELETE SET NULL`;
+`rentAgainChangedByName` retains the author label. See the
+[tenant re-rental API contract](../API%20Reference/tenant-re-rental-status.md).
