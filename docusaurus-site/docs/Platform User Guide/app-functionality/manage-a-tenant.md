@@ -13,7 +13,7 @@ On mobile, all header actions are available from **Actions**.
 Select **Edit** from the tenant row menu or **Edit Tenant** in the tenant detail header. The drawer uses two
 sections:
 
-1. **Tenant Details** contains the tenant's name, email, phone, account status, insurance status, and image.
+1. **Tenant Details** contains the tenant's name, email, phone, account status, insurance status, **Eligible to re-rent** assessment (**Yes**, **No**, or **Review**, with a reason required for **Review**), and image.
 2. **Emergency Contact** contains the primary emergency contact's name and phone number.
 
 Select **Next** to move from Tenant Details to Emergency Contact, then select **Save** to apply the changes.
