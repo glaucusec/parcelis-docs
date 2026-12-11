@@ -43,7 +43,8 @@ Call `tenants.update` with the existing required contact and account fields, plu
 }
 ```
 
-Reasons are trimmed and limited to 2,000 characters. `REVIEW` with a missing,
+Reasons are trimmed and limited to 2,000 characters. A PostgreSQL database check
+also requires a nonblank reason for `REVIEW`, including writes outside the API. `REVIEW` with a missing,
 null, or whitespace-only reason returns `BAD_REQUEST`. When changing only the
 reason, send the decision with it. `YES` and `NO` may include a reason; omitting
 it when supplying a decision clears the previous reason.
