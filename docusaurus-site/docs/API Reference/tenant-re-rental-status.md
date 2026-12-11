@@ -61,3 +61,9 @@ update can return `CONFLICT`; refresh the tenant before retrying.
 
 These procedures use the existing staff tRPC API. This feature does not introduce
 REST tenant read or update endpoints or grant API tokens access to these procedures.
+
+
+Tenant image completion and deletion return only `id` and `imageObjectKey` (null
+after deletion), including when called with an API token. They do not return
+re-rental assessments, reasons, or author details. Read those through the staff
+tenant procedures described above.
