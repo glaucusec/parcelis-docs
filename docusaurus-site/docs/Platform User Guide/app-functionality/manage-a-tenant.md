@@ -13,7 +13,7 @@ On mobile, all header actions are available from **Actions**.
 Select **Edit** from the tenant row menu or **Edit Tenant** in the tenant detail header. The drawer uses two
 sections:
 
-1. **Tenant Details** contains the tenant's name, email, phone, account status, insurance status, **Eligible to re-rent** assessment (**Yes**, **No**, or **Review**, with a reason required for **Review**), and image.
+1. **Tenant Details** contains the tenant's name, email, phone, account status, insurance status, **Eligible to re-rent** select list (**Yes**, **No**, or **Review**, with a reason required for **Review**), and image.
 2. **Emergency Contact** contains the primary emergency contact's name and phone number.
 
 Select **Next** to move from Tenant Details to Emergency Contact, then select **Save** to apply the changes.
@@ -68,3 +68,7 @@ Reading saved assessments requires **Tenants → View**. Edit permission alone
 does not grant assessment read access: the staff `tenants.update` API can still
 save changes, but returns `null` for the assessment, reason, last-change timestamp,
 author ID, and author name when View permission is absent.
+
+
+The assessment select shows **Not assessed** until staff record a decision. Select
+**Yes**, **No**, or **Review** to set it; **Review** requires a nonblank reason.
