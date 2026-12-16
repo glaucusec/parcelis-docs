@@ -13,9 +13,24 @@ slug updates the organization URL; use the new URL for subsequent navigation.
 
 Set **Timezone for lease dates** to the organization's timezone. Existing organizations use UTC until an
 administrator selects another timezone. This setting determines the local calendar day for automated lease
-activation and expiration. Note timestamps also use this timezone, including daylight saving time.
-While the timezone loads, notes remain visible and their timestamps are hidden. If loading fails,
+activation, expiration, and admin reminder emails. Note timestamps also use this timezone, including daylight
+saving time. While the timezone loads, notes remain visible and their timestamps are hidden. If loading fails,
 select **Retry** beside **Unable to load note timestamps** to load the timestamps again.
+
+### Lease admin reminders
+
+Under **Lease admin reminders**, administrators can configure advance email notifications sent to active
+organization owners and administrators:
+
+- **Lease start reminder**: Enable or disable advance notices for scheduled leases and set how many days before
+  the start date (`1–365`, default `7`) to send the reminder.
+- **Lease expiration reminder**: Enable or disable advance notices for fixed-term active or notice leases and
+  set how many days before the end date (`1–365`, default `30`) to send the reminder. Leases set to continue
+  month-to-month after the end date, month-to-month leases, and leases that already have a renewal do not
+  trigger expiration reminders.
+
+Reminder schedules follow the organization's **Timezone for lease dates**. Members without administrator access
+see the configured reminder intervals as read-only text.
 
 Administrators can also upload or remove separate organization avatars for light and dark themes. Use JPG, PNG,
 WebP, or GIF images up to 2 MB. The active organization's avatar appears in the expanded sidebar.
