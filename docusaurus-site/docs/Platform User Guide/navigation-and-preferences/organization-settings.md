@@ -32,6 +32,17 @@ organization owners and administrators:
 Reminder schedules follow the organization's **Timezone for lease dates**. Members without administrator access
 see the configured reminder intervals as read-only text.
 
+Changing a reminder interval or timezone reschedules pending reminders. Saving unrelated organization
+information leaves reminder settings you have not edited unchanged. The email worker checks the current
+lease, reminder schedule, administrator membership, and active account again before sending. If an eligible
+administrator changes their account email while a reminder is queued, delivery uses the current verified
+account address and retains the same delivery record to prevent a duplicate.
+
+After downtime, a reminder may be delivered on its scheduled local date or the following local date,
+but never on or after the lease's start or expiration date. Older reminders are suppressed. If you restore
+an archived lease or reenable the same reminder within that window, eligible unsent reminders resume
+on the next worker recovery pass, normally within about a minute. Already sent reminders are not sent again.
+
 Administrators can also upload or remove separate organization avatars for light and dark themes. Use JPG, PNG,
 WebP, or GIF images up to 2 MB. The active organization's avatar appears in the expanded sidebar.
 
