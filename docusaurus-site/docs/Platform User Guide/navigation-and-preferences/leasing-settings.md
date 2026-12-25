@@ -19,7 +19,7 @@ organization owners and administrators:
 
 - **Lease start reminder**: Enable or disable advance notices for scheduled leases and set how many days before
   the start date (`1–365`, default `7`) to send the reminder.
-- **Lease expiration reminder**: Enable or disable advance notices for fixed-term active or notice leases and
+- **Lease expiration reminder**: Enable or disable advance notices for fixed-term scheduled, active, or notice leases and
   set how many days before the end date (`1–365`, default `30`) to send the reminder. Leases set to continue
   month-to-month after the end date, month-to-month leases, and leases that already have a renewal do not
   trigger expiration reminders.
